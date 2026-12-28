@@ -1,0 +1,40 @@
+services:
+  - type: web
+    name: ledgerflow-api
+    runtime: node
+    plan: free
+    rootDir: server
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: 22.19.0
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: COOKIE_SAMESITE
+        value: lax
+      - key: TRUST_PROXY
+        value: "1"
+      - key: DB_PATH
+        value: ./data/ledgerflow.sqlite
+      # Update these two after creating your Vercel project:
+      - key: APP_URL
+        value: https://your-app.vercel.app
+      - key: CORS_ORIGINS
+        value: https://your-app.vercel.app
+      # Optional: add your real Stripe key to leave simulated checkout mode
+      - key: STRIPE_SECRET_KEY
+        sync: false
+    # NOTE: Render's free plan uses an ephemeral disk (data resets on redeploy/restart).
+    # Upgrade to Starter plan and uncomment below for persistent SQLite storage:
+    # disk:
+    #   name: ledgerflow-sqlite-data
+    #   mountPath: /var/data
+    #   sizeGB: 1
+    # (Then set DB_PATH=/var/data/ledgerflow.sqlite)
