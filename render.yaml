@@ -23,11 +23,11 @@ services:
         value: "1"
       - key: DB_PATH
         value: ./data/ledgerflow.sqlite
-      # Update these two after creating your Vercel project:
+      # Live Vercel frontend domain:
       - key: APP_URL
-        value: https://your-app.vercel.app
+        value: https://ledgerflow-drab.vercel.app
       - key: CORS_ORIGINS
-        value: https://your-app.vercel.app
+        value: https://ledgerflow-drab.vercel.app
       # Optional: add your real Stripe key to leave simulated checkout mode
       - key: STRIPE_SECRET_KEY
         sync: false
